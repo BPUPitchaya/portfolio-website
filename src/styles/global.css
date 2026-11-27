@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/*
+ * Design system
+ * -------------
+ * Warm paper background, near-black ink, one accent (rust). Three typefaces with
+ * distinct jobs: Instrument Serif for display headings, IBM Plex Sans for prose
+ * and UI, IBM Plex Mono for labels, tags and metadata.
+ */
+@theme {
+  /* The --font-instrument / --font-plex-* vars are emitted by Astro's <Font> component. */
+  --font-display: var(--font-instrument, 'Iowan Old Style', Georgia, serif);
+  --font-sans: var(--font-plex-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-plex-mono, ui-monospace, SFMono-Regular, monospace);
+
+  /* Paper + ink */
+  --color-paper: #faf8f5;
+  --color-paper-raised: #f4f1ec;
+  --color-ink: #1b1a18;
+  --color-ink-muted: #5c584f;
+  --color-ink-faint: #8a8578;
+  --color-rule: #e2ddd3;
+
+  /* Single accent */
+  --color-accent: #b0431c;
+  --color-accent-soft: #f3e4dc;
+
+  --text-display: 4rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #15141a;
+    --color-paper-raised: #1d1c23;
+    --color-ink: #efece6;
+    --color-ink-muted: #a8a399;
+    --color-ink-faint: #7b766c;
+    --color-rule: #2d2b33;
+    --color-accent: #e8794a;
+    --color-accent-soft: #2b2026;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Long-form markdown body for project detail pages. Hand-rolled rather than using
+ * a typography plugin so the vertical rhythm matches the rest of the site.
+ */
+.prose {
+  color: var(--color-ink-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2 {
+  margin-top: 2.75em;
+  margin-bottom: -0.5em;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.prose h3 {
+  margin-top: 2em;
+  margin-bottom: -0.65em;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--color-accent);
+}
+
+.prose code {
+  background-color: var(--color-paper-raised);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background-color: var(--color-paper-raised);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  font-size: 0.875rem;
+  padding: 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: none;
+}
+
+.prose ul > li {
+  position: relative;
+}
+
+.prose ul > li::before {
+  content: '—';
+  position: absolute;
+  left: -1.3em;
+  color: var(--color-ink-faint);
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-ink);
+  font-style: italic;
+  padding-left: 1.15rem;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  margin-block: 2.5em;
+}

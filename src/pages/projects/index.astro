@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout
+  title="Projects"
+  heading="Projects"
+  eyebrow="Selected work"
+  description="Projects built by a software engineer: a swing-trading app, a finance tracker with flatmate bill-splitting, an ML-based intrusion detection system, and a Turborepo monorepo standup platform."
+>
+  <section class="pt-10">
+    <p class="max-w-[34rem] text-lg leading-relaxed text-ink-muted">
+      Four things I built end to end. Each write-up covers what it does and the decisions
+      that were actually difficult — scoped honestly, including the parts that are
+      unfinished.
+    </p>
+
+    <div class="mt-14">
+      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+    </div>
+  </section>
+</Layout>

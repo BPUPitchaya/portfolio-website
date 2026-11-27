@@ -1,0 +1,73 @@
+---
+import ArrowLink from './ArrowLink.astro';
+import { CONTACT } from '../consts';
+
+interface Props {
+  heading?: string;
+  blurb?: string;
+}
+
+const {
+  heading = 'Get in touch',
+  blurb = 'Open to software engineering roles and interesting problems. The fastest way to reach me is email.',
+} = Astro.props;
+
+/*
+ * TODO (you): the email, LinkedIn URL and résumé file are placeholders.
+ * Edit them in `src/consts.ts` and drop your real CV at `public/resume.pdf`.
+ */
+const links = [
+  { label: CONTACT.email, href: `mailto:${CONTACT.email}`, note: 'Email', external: false },
+  {
+    label: `github.com/${CONTACT.githubHandle}`,
+    href: CONTACT.github,
+    note: 'GitHub',
+    external: true,
+  },
+  {
+    label: CONTACT.linkedin.replace(/^https?:\/\//, ''),
+    href: CONTACT.linkedin,
+    note: 'LinkedIn',
+    external: true,
+  },
+];
+---
+
+<section id="contact" class="mt-24 border-t border-rule pt-14" aria-labelledby="contact-heading">
+  <h2
+    id="contact-heading"
+    class="font-mono text-[0.72rem] tracking-[0.18em] text-ink-faint uppercase"
+  >
+    {heading}
+  </h2>
+
+  <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-muted">
+    {blurb}
+  </p>
+
+  <dl class="mt-9 grid gap-5 sm:grid-cols-3">
+    {
+      links.map((link) => (
+        <div>
+          <dt class="font-mono text-[0.7rem] tracking-[0.14em] text-ink-faint uppercase">
+            {link.note}
+          </dt>
+          <dd class="mt-2 text-sm break-words">
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="text-ink underline decoration-rule decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent"
+            >
+              {link.label}
+            </a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="mt-10 border-t border-rule pt-7">
+    <ArrowLink href={CONTACT.resume}>Download résumé (PDF)</ArrowLink>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TagList from './TagList.astro';
+import ArrowLink from './ArrowLink.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** The lead card gets display type and the full tag list; compact rows are quieter. */
+  variant?: 'lead' | 'compact';
+  /** Rendered as a monospaced index, e.g. "02". */
+  index: number;
+}
+
+const { project, variant = 'compact', index } = Astro.props;
+const { title, summary, tags, github, demo, status } = project.data;
+const href = `/projects/${project.id}`;
+const isLead = variant === 'lead';
+---
+
+<article
+  class:list={[
+    'group relative isolate',
+    isLead
+      ? 'border border-rule bg-paper-raised/60 p-7 transition-colors hover:border-ink-faint sm:p-9'
+      : 'border-t border-rule py-8 transition-colors hover:border-ink-faint',
+  ]}
+>
+  <div class="flex items-baseline gap-3">
+    <span
+      aria-hidden="true"
+      class="font-mono text-[0.72rem] tracking-[0.15em] text-ink-faint tabular-nums"
+    >
+      {String(index).padStart(2, '0')}
+    </span>
+    {
+      status && (
+        <span class="font-mono text-[0.72rem] tracking-[0.12em] text-accent uppercase">
+          {status}
+        </span>
+      )
+    }
+  </div>
+
+  <h3
+    class:list={[
+      'mt-2 font-display tracking-tight',
+      isLead ? 'text-4xl sm:text-5xl' : 'text-3xl',
+    ]}
+  >
+    <a
+      href={href}
+      class="text-ink after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
+    >
+      {title}
+    </a>
+  </h3>
+
+  <p
+    class:list={[
+      'mt-3 max-w-prose text-ink-muted',
+      isLead ? 'text-[1.0625rem] leading-relaxed' : 'leading-relaxed',
+    ]}
+  >
+    {summary}
+  </p>
+
+  <TagList tags={isLead ? tags : tags.slice(0, 5)} class="mt-5" />
+
+  <div class="relative z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <ArrowLink href={href}>Read more</ArrowLink>
+    <ArrowLink href={github} external>GitHub</ArrowLink>
+    {demo && <ArrowLink href={demo} external>Live demo</ArrowLink>}
+  </div>
+</article>

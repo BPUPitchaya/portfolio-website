@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { SITE } from '../consts';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const [lead, ...rest] = projects;
+---
+
+<Layout>
+  <section class="border-b border-rule pt-20 pb-14 sm:pt-28 sm:pb-20">
+    <p class="mb-6 font-mono text-[0.72rem] tracking-[0.18em] text-accent uppercase">
+      {SITE.title}{SITE.location && ` · ${SITE.location}`}
+    </p>
+    <h1
+      class="font-display text-[clamp(3rem,10vw,4.75rem)] leading-[1.0] tracking-tight text-balance"
+    >
+      {SITE.name}
+    </h1>
+    <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted">
+      {SITE.tagline}
+    </p>
+  </section>
+
+  <section id="work" class="pt-14 sm:pt-20" aria-labelledby="work-heading">
+    <div class="flex items-baseline justify-between gap-6">
+      <h2
+        id="work-heading"
+        class="font-mono text-[0.72rem] tracking-[0.18em] text-ink-faint uppercase"
+      >
+        Featured projects
+      </h2>
+      <span class="font-mono text-[0.72rem] text-ink-faint tabular-nums">
+        {String(projects.length).padStart(2, '0')}
+      </span>
+    </div>
+
+    {
+      lead && (
+        <div class="mt-7">
+          <ProjectCard project={lead} variant="lead" index={1} />
+        </div>
+      )
+    }
+
+    <div class="mt-10">
+      {rest.map((project, i) => <ProjectCard project={project} index={i + 2} />)}
+    </div>
+  </section>
+
+  <Contact />
+</Layout>
