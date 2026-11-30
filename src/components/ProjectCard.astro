@@ -53,7 +53,13 @@ const isLead = variant === 'lead';
 
   <div class="relative z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
     <ArrowLink href={href}>Read more</ArrowLink>
-    <ArrowLink href={github} external>GitHub</ArrowLink>
-    {demo && <ArrowLink href={demo} external>Live demo</ArrowLink>}
+    <ArrowLink href={github} external>
+      GitHub
+    </ArrowLink>
+    {demo && (
+      <ArrowLink href={demo} external>
+        Live demo
+      </ArrowLink>
+    )}
   </div>
 </article>

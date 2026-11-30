@@ -45,5 +45,4 @@ function deploy instead of an app-store release.
 
 **Supabase doing the heavy lifting.** Postgres, Auth, Edge Functions and Row Level Security
 come from one service, with RLS as the actual enforcement boundary for who can see which flat's
-expenses rather than client-side filtering. The stack is Expo (React Native + TypeScript, SDK
-57) with NativeWind for styling, Expo Router for navigation, and Sentry for crash reporting.
+expenses rather than client-side filtering. The stack is Expo (React Native + TypeScript, SDK 57) with NativeWind for styling, Expo Router for navigation, and Sentry for crash reporting.

@@ -38,28 +38,24 @@ const links = [
     {heading}
   </h2>
 
-  <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-muted">
-    {blurb}
-  </p>
+  <p class="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-muted">{blurb}</p>
 
   <dl class="mt-9 grid gap-5 sm:grid-cols-3">
-    {
-      links.map((link) => (
-        <div>
-          <dt class="text-[0.9rem] text-ink-faint">{link.note}</dt>
-          <dd class="mt-1.5 text-sm break-words">
-            <a
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-              class="text-ink underline decoration-rule decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent"
-            >
-              {link.label}
-            </a>
-          </dd>
-        </div>
-      ))
-    }
+    {links.map((link) => (
+      <div>
+        <dt class="text-[0.9rem] text-ink-faint">{link.note}</dt>
+        <dd class="mt-1.5 text-sm break-words">
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class="text-ink underline decoration-rule decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent"
+          >
+            {link.label}
+          </a>
+        </dd>
+      </div>
+    ))}
   </dl>
 
   <div class="mt-10 border-t border-rule pt-7">

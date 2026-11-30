@@ -18,9 +18,7 @@ const { title, summary, tags, github, demo, status } = project.data;
 const { Content } = await render(project);
 
 // Previous/next navigation follows the same order used on the homepage.
-const ordered = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const ordered = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const position = ordered.findIndex((entry) => entry.id === project.id);
 const next = ordered[(position + 1) % ordered.length];
 ---
@@ -29,30 +27,36 @@ const next = ordered[(position + 1) % ordered.length];
   <article>
     <header class="border-b border-rule pt-16 pb-10 sm:pt-20">
       <div class="flex items-baseline gap-3 text-[0.9rem]">
-        <a href="/projects" class="text-ink-faint hover:text-accent">Projects</a>
+        <a href="/projects" class="text-ink-faint hover:text-accent">
+          Projects
+        </a>
         {status && (
           <>
-            <span aria-hidden="true" class="text-rule">/</span>
+            <span aria-hidden="true" class="text-rule">
+              /
+            </span>
             <span class="text-accent">{status}</span>
           </>
         )}
       </div>
 
-      <h1
-        class="mt-5 font-display text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl"
-      >
+      <h1 class="mt-5 font-display text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl">
         {title}
       </h1>
 
-      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-muted">
-        {summary}
-      </p>
+      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-muted">{summary}</p>
 
       <TagList tags={tags} class="mt-8" />
 
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ArrowLink href={github} external>View on GitHub</ArrowLink>
-        {demo && <ArrowLink href={demo} external>Live demo</ArrowLink>}
+        <ArrowLink href={github} external>
+          View on GitHub
+        </ArrowLink>
+        {demo && (
+          <ArrowLink href={demo} external>
+            Live demo
+          </ArrowLink>
+        )}
       </div>
     </header>
 
@@ -61,17 +65,15 @@ const next = ordered[(position + 1) % ordered.length];
     </div>
   </article>
 
-  {
-    next && next.id !== project.id && (
-      <nav class="mt-16 border-t border-rule pt-8" aria-label="Next project">
-        <p class="text-[0.9rem] text-ink-faint">Next project</p>
-        <a
-          href={`/projects/${next.id}`}
-          class="mt-2 inline-block font-display text-3xl tracking-tight text-ink hover:text-accent"
-        >
-          {next.data.title}
-        </a>
-      </nav>
-    )
-  }
+  {next && next.id !== project.id && (
+    <nav class="mt-16 border-t border-rule pt-8" aria-label="Next project">
+      <p class="text-[0.9rem] text-ink-faint">Next project</p>
+      <a
+        href={`/projects/${next.id}`}
+        class="mt-2 inline-block font-display text-3xl tracking-tight text-ink hover:text-accent"
+      >
+        {next.data.title}
+      </a>
+    </nav>
+  )}
 </Layout>

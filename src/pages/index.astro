@@ -5,25 +5,20 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
 import { SITE } from '../consts';
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const [lead, ...rest] = projects;
 ---
 
 <Layout>
   <section class="border-b border-rule pt-20 pb-14 sm:pt-28 sm:pb-20">
-    <h1
-      class="font-display text-[clamp(2.75rem,9vw,4.5rem)] leading-[0.98] tracking-tight text-balance"
-    >
+    <h1 class="font-display text-[clamp(2.75rem,9vw,4.5rem)] leading-[0.98] tracking-tight text-balance">
       {SITE.name}
     </h1>
     <p class="mt-4 text-[0.95rem] text-ink-faint">
-      {SITE.title}{SITE.location && `, ${SITE.location}`}
+      {SITE.title}
+      {SITE.location && `, ${SITE.location}`}
     </p>
-    <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted">
-      {SITE.tagline}
-    </p>
+    <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-muted">{SITE.tagline}</p>
 
     <svg
       aria-hidden="true"
@@ -54,16 +49,16 @@ const [lead, ...rest] = projects;
       {projects.length} things I built end to end
     </h2>
 
-    {
-      lead && (
-        <div class="mt-7">
-          <ProjectCard project={lead} variant="lead" />
-        </div>
-      )
-    }
+    {lead && (
+      <div class="mt-7">
+        <ProjectCard project={lead} variant="lead" />
+      </div>
+    )}
 
     <div class="mt-10">
-      {rest.map((project) => <ProjectCard project={project} />)}
+      {rest.map((project) => (
+        <ProjectCard project={project} />
+      ))}
     </div>
   </section>
 

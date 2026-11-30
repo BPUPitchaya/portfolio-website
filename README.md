@@ -8,18 +8,18 @@ page is pre-rendered HTML.
 
 Everything personal lives in **`src/consts.ts`**. Open that file first.
 
-| What                | Where                                       | Current placeholder            |
-| ------------------- | ------------------------------------------- | ------------------------------ |
-| Your full name      | `src/consts.ts` → `SITE.name`               | `Pitchaya`                     |
-| Job title           | `src/consts.ts` → `SITE.title`              | `Software Engineer`            |
-| One-line intro      | `src/consts.ts` → `SITE.tagline`            | written for you — edit to taste |
-| Location (optional) | `src/consts.ts` → `SITE.location`           | empty (hidden until set)       |
-| Email               | `src/consts.ts` → `CONTACT.email`           | `your.email@example.com`       |
-| LinkedIn            | `src/consts.ts` → `CONTACT.linkedin`        | `linkedin.com/in/yourname`     |
-| GitHub              | `src/consts.ts` → `CONTACT.github`          | already correct (`BPUPitchaya`) |
-| Résumé PDF          | **`public/resume.pdf`**                     | **file does not exist yet**    |
-| Deployed URL        | `astro.config.mjs` → `site`                 | `https://example.com`          |
-| Favicon initial     | `public/favicon.svg`                        | the letter `P`                 |
+| What                | Where                                | Current placeholder             |
+| ------------------- | ------------------------------------ | ------------------------------- |
+| Your full name      | `src/consts.ts` → `SITE.name`        | `Pitchaya`                      |
+| Job title           | `src/consts.ts` → `SITE.title`       | `Software Engineer`             |
+| One-line intro      | `src/consts.ts` → `SITE.tagline`     | written for you — edit to taste |
+| Location (optional) | `src/consts.ts` → `SITE.location`    | empty (hidden until set)        |
+| Email               | `src/consts.ts` → `CONTACT.email`    | `your.email@example.com`        |
+| LinkedIn            | `src/consts.ts` → `CONTACT.linkedin` | `linkedin.com/in/yourname`      |
+| GitHub              | `src/consts.ts` → `CONTACT.github`   | already correct (`BPUPitchaya`) |
+| Résumé PDF          | **`public/resume.pdf`**              | **file does not exist yet**     |
+| Deployed URL        | `astro.config.mjs` → `site`          | `https://example.com`           |
+| Favicon initial     | `public/favicon.svg`                 | the letter `P`                  |
 
 Two more places worth a read before publishing:
 
@@ -33,12 +33,12 @@ Two more places worth a read before publishing:
 
 All commands run from the project root.
 
-| Command           | Action                                      |
-| ----------------- | ------------------------------------------- |
-| `npm install`     | Install dependencies                        |
-| `npm run dev`     | Start the dev server at `localhost:4321`    |
-| `npm run build`   | Build the production site to `./dist/`      |
-| `npm run preview` | Preview the build locally before deploying  |
+| Command           | Action                                     |
+| ----------------- | ------------------------------------------ |
+| `npm install`     | Install dependencies                       |
+| `npm run dev`     | Start the dev server at `localhost:4321`   |
+| `npm run build`   | Build the production site to `./dist/`     |
+| `npm run preview` | Preview the build locally before deploying |
 
 Requires Node `>=22.23.4`.
 
@@ -59,7 +59,6 @@ order: 5 # lower numbers sort first on the homepage
 featured: false # the homepage lead card
 status: Live # optional small label, e.g. "Live", "Early-stage"
 ---
-
 Markdown body goes here.
 ```
 

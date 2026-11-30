@@ -36,7 +36,13 @@ const skills = [
   },
   {
     group: 'Tooling & infra',
-    items: ['Turborepo monorepos', 'Vercel & Render deploys', 'Sentry', 'Pusher', 'Row Level Security'],
+    items: [
+      'Turborepo monorepos',
+      'Vercel & Render deploys',
+      'Sentry',
+      'Pusher',
+      'Row Level Security',
+    ],
   },
 ];
 ---
@@ -50,61 +56,59 @@ const skills = [
   <section class="pt-12">
     <div class="prose max-w-[34rem]">
       <p>
-        I am a software engineer who likes building the whole thing: the data layer, the API,
-        and the interface someone actually taps on. The four projects on this site are the
-        honest version of that — a trading signals app, a finance tracker, an intrusion
-        detection system and a monorepo standup platform.
+        I am a software engineer who likes building the whole thing: the data layer, the API, and
+        the interface someone actually taps on. The four projects on this site are the honest
+        version of that — a trading signals app, a finance tracker, an intrusion detection system
+        and a monorepo standup platform.
       </p>
       <p>
-        The common thread is taking something noisy — market data, a shoebox of
-        transactions, raw network packets — and turning it into one clear thing a person can
-        act on. That usually means the hard part is not the UI, it is deciding what to
-        actually show and what to throw away.
+        The common thread is taking something noisy — market data, a shoebox of transactions, raw
+        network packets — and turning it into one clear thing a person can act on. That usually
+        means the hard part is not the UI, it is deciding what to actually show and what to throw
+        away.
       </p>
       <p>
-        I also care about systems that degrade well. Keys that are not configured should
-        fall back, not crash; an automated firewall block should expire on its own; a
-        demo-grade project should say so in its README. I would rather ship something
-        narrower that tells the truth about itself.
+        I also care about systems that degrade well. Keys that are not configured should fall back,
+        not crash; an automated firewall block should expire on its own; a demo-grade project should
+        say so in its README. I would rather ship something narrower that tells the truth about
+        itself.
       </p>
     </div>
   </section>
 
   <section class="mt-20 border-t border-rule pt-12" aria-labelledby="stack-heading">
-    <h2 id="stack-heading" class="font-display text-lg text-ink">What I work with</h2>
+    <h2 id="stack-heading" class="font-display text-lg text-ink">
+      What I work with
+    </h2>
 
     <dl class="mt-9 space-y-6">
-      {
-        skills.map((entry) => (
-          <div class="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-8">
-            <dt class="text-accent sm:pt-0.5">{entry.group}</dt>
-            <dd class="mt-1.5 leading-relaxed text-ink-muted sm:mt-0">
-              {entry.items.join(', ')}
-            </dd>
-          </div>
-        ))
-      }
+      {skills.map((entry) => (
+        <div class="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-8">
+          <dt class="text-accent sm:pt-0.5">{entry.group}</dt>
+          <dd class="mt-1.5 leading-relaxed text-ink-muted sm:mt-0">{entry.items.join(', ')}</dd>
+        </div>
+      ))}
     </dl>
 
     <p class="mt-9 max-w-[34rem] text-sm leading-relaxed text-ink-faint">
-      This list is drawn from things I have actually built with, not things I have read
-      about.
+      This list is drawn from things I have actually built with, not things I have read about.
     </p>
   </section>
 
   <section class="mt-20 border-t border-rule pt-12" aria-labelledby="now-heading">
-    <h2 id="now-heading" class="font-display text-lg text-ink">Right now</h2>
+    <h2 id="now-heading" class="font-display text-lg text-ink">
+      Right now
+    </h2>
 
     <div class="prose mt-7 max-w-[34rem]">
       <p>
-        I am looking for a software engineering role where I can work across the stack —
-        backend and product-facing work both welcome — on a team that reviews code properly
-        and ships regularly. Full-stack, backend or mobile are all of interest.
+        I am looking for a software engineering role where I can work across the stack — backend and
+        product-facing work both welcome — on a team that reviews code properly and ships regularly.
+        Full-stack, backend or mobile are all of interest.
       </p>
       <p>
-        Outside of that I am deepening the applied-ML side of what I do, and generally
-        improving at knowing when a problem needs a model and when it needs a well-chosen
-        heuristic.
+        Outside of that I am deepening the applied-ML side of what I do, and generally improving at
+        knowing when a problem needs a model and when it needs a well-chosen heuristic.
       </p>
     </div>
   </section>

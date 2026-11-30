@@ -7,6 +7,4 @@ interface Props {
 const { tags, class: className = '' } = Astro.props;
 ---
 
-<p class:list={['text-[0.95rem] text-ink-faint', className]}>
-  {tags.join(', ')}
-</p>
+<p class:list={['text-[0.95rem] text-ink-faint', className]}>{tags.join(', ')}</p>
