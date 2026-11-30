@@ -34,10 +34,7 @@ const links = [
 ---
 
 <section id="contact" class="mt-24 border-t border-rule pt-14" aria-labelledby="contact-heading">
-  <h2
-    id="contact-heading"
-    class="font-mono text-[0.72rem] tracking-[0.18em] text-ink-faint uppercase"
-  >
+  <h2 id="contact-heading" class="font-display text-lg text-ink">
     {heading}
   </h2>
 
@@ -49,10 +46,8 @@ const links = [
     {
       links.map((link) => (
         <div>
-          <dt class="font-mono text-[0.7rem] tracking-[0.14em] text-ink-faint uppercase">
-            {link.note}
-          </dt>
-          <dd class="mt-2 text-sm break-words">
+          <dt class="text-[0.9rem] text-ink-faint">{link.note}</dt>
+          <dd class="mt-1.5 text-sm break-words">
             <a
               href={link.href}
               target={link.external ? '_blank' : undefined}

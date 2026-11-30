@@ -22,7 +22,7 @@ const projects = (await getCollection('projects')).sort(
     </p>
 
     <div class="mt-14">
-      {projects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+      {projects.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 </Layout>

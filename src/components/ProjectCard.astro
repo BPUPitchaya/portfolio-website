@@ -7,11 +7,9 @@ interface Props {
   project: CollectionEntry<'projects'>;
   /** The lead card gets display type and the full tag list; compact rows are quieter. */
   variant?: 'lead' | 'compact';
-  /** Rendered as a monospaced index, e.g. "02". */
-  index: number;
 }
 
-const { project, variant = 'compact', index } = Astro.props;
+const { project, variant = 'compact' } = Astro.props;
 const { title, summary, tags, github, demo, status } = project.data;
 const href = `/projects/${project.id}`;
 const isLead = variant === 'lead';
@@ -21,29 +19,16 @@ const isLead = variant === 'lead';
   class:list={[
     'group relative isolate',
     isLead
-      ? 'border border-rule bg-paper-raised/60 p-7 transition-colors hover:border-ink-faint sm:p-9'
-      : 'border-t border-rule py-8 transition-colors hover:border-ink-faint',
+      ? 'border border-rule bg-paper-raised/60 p-7 transition-colors hover:border-accent/50 sm:p-9'
+      : 'border-t border-rule py-8 transition-colors hover:border-accent/50',
   ]}
 >
-  <div class="flex items-baseline gap-3">
-    <span
-      aria-hidden="true"
-      class="font-mono text-[0.72rem] tracking-[0.15em] text-ink-faint tabular-nums"
-    >
-      {String(index).padStart(2, '0')}
-    </span>
-    {
-      status && (
-        <span class="font-mono text-[0.72rem] tracking-[0.12em] text-accent uppercase">
-          {status}
-        </span>
-      )
-    }
-  </div>
+  {status && <p class="text-[0.95rem] text-accent">{status}</p>}
 
   <h3
     class:list={[
-      'mt-2 font-display tracking-tight',
+      'font-display tracking-tight',
+      status ? 'mt-2' : '',
       isLead ? 'text-4xl sm:text-5xl' : 'text-3xl',
     ]}
   >

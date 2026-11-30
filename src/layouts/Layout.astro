@@ -42,9 +42,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta property="og:url" content={canonical.href} />
     <meta name="twitter:card" content="summary" />
 
-    <Font cssVariable="--font-instrument" preload />
-    <Font cssVariable="--font-plex-sans" preload />
-    <Font cssVariable="--font-plex-mono" />
+    <Font cssVariable="--font-jetbrains-mono" preload />
+    <Font cssVariable="--font-source-serif" preload />
   </head>
 
   <body class="min-h-dvh flex flex-col">
@@ -68,7 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
         </a>
 
         <nav aria-label="Primary">
-          <ul class="flex items-baseline gap-5 font-mono text-[0.78rem] tracking-wide uppercase sm:gap-7">
+          <ul class="flex items-baseline gap-5 font-mono text-[0.82rem] sm:gap-7">
             {
               NAV.map((item) => (
                 <li>
@@ -96,12 +95,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
       {
         heading && (
           <div class="border-b border-rule pt-16 pb-10 sm:pt-24 sm:pb-12">
-            {eyebrow && (
-              <p class="mb-5 font-mono text-[0.72rem] tracking-[0.18em] text-accent uppercase">
-                {eyebrow}
-              </p>
-            )}
-            <h1 class="font-display text-5xl leading-[1.03] tracking-tight text-balance sm:text-6xl">
+            {eyebrow && <p class="mb-4 text-[0.95rem] text-ink-faint">{eyebrow}</p>}
+            <h1 class="font-display text-5xl leading-[1.0] tracking-tight text-balance sm:text-6xl">
               {heading}
             </h1>
           </div>

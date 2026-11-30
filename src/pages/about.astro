@@ -71,22 +71,15 @@ const skills = [
   </section>
 
   <section class="mt-20 border-t border-rule pt-12" aria-labelledby="stack-heading">
-    <h2
-      id="stack-heading"
-      class="font-mono text-[0.72rem] tracking-[0.18em] text-ink-faint uppercase"
-    >
-      What I work with
-    </h2>
+    <h2 id="stack-heading" class="font-display text-lg text-ink">What I work with</h2>
 
-    <dl class="mt-9 space-y-8">
+    <dl class="mt-9 space-y-6">
       {
         skills.map((entry) => (
-          <div class="sm:grid sm:grid-cols-[11rem_1fr] sm:gap-8">
-            <dt class="font-mono text-[0.72rem] tracking-[0.12em] text-accent uppercase sm:pt-1">
-              {entry.group}
-            </dt>
-            <dd class="mt-2 leading-relaxed text-ink-muted sm:mt-0">
-              {entry.items.join(' · ')}
+          <div class="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-8">
+            <dt class="text-accent sm:pt-0.5">{entry.group}</dt>
+            <dd class="mt-1.5 leading-relaxed text-ink-muted sm:mt-0">
+              {entry.items.join(', ')}
             </dd>
           </div>
         ))
@@ -100,9 +93,7 @@ const skills = [
   </section>
 
   <section class="mt-20 border-t border-rule pt-12" aria-labelledby="now-heading">
-    <h2 id="now-heading" class="font-mono text-[0.72rem] tracking-[0.18em] text-ink-faint uppercase">
-      Right now
-    </h2>
+    <h2 id="now-heading" class="font-display text-lg text-ink">Right now</h2>
 
     <div class="prose mt-7 max-w-[34rem]">
       <p>

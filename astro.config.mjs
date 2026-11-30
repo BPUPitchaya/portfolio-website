@@ -13,30 +13,26 @@ export default defineConfig({
 
   // Fonts are downloaded at build time and self-hosted from this origin:
   // no requests to Google at runtime, no layout shift from a late webfont.
+  //
+  // Two faces, roles reversed from the usual pairing: JetBrains Mono carries
+  // headings and identity (the instrument's own readout), Source Serif 4
+  // carries reading copy. Mono is never relegated to small labels only.
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Instrument Serif',
-      cssVariable: '--font-instrument',
-      weights: [400],
-      styles: ['normal', 'italic'],
-      fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'IBM Plex Sans',
-      cssVariable: '--font-plex-sans',
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
       weights: [400, 500, 600],
       styles: ['normal'],
-      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+      fallbacks: ['ui-monospace', 'SFMono-Regular', 'monospace'],
     },
     {
       provider: fontProviders.google(),
-      name: 'IBM Plex Mono',
-      cssVariable: '--font-plex-mono',
-      weights: [400, 500],
-      styles: ['normal'],
-      fallbacks: ['ui-monospace', 'SFMono-Regular', 'monospace'],
+      name: 'Source Serif 4',
+      cssVariable: '--font-source-serif',
+      weights: [400, 500, 600],
+      styles: ['normal', 'italic'],
+      fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
     },
   ],
 });

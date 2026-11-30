@@ -7,12 +7,6 @@ interface Props {
 const { tags, class: className = '' } = Astro.props;
 ---
 
-<ul class:list={['flex flex-wrap gap-x-2 gap-y-2', className]}>
-  {
-    tags.map((tag) => (
-      <li class="border border-rule px-2 py-[0.2rem] font-mono text-[0.7rem] tracking-wide text-ink-muted">
-        {tag}
-      </li>
-    ))
-  }
-</ul>
+<p class:list={['text-[0.95rem] text-ink-faint', className]}>
+  {tags.join(', ')}
+</p>
