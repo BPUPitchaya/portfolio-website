@@ -10,7 +10,7 @@ tags:
   - SQLite / PostgreSQL
   - Redis
 github: https://github.com/BPUPitchaya/StockSense
-demo: https://stock-sense-wheat.vercel.app
+demo: https://stock-sense-wheat.vercel.app/
 order: 1
 featured: true
 status: Live
