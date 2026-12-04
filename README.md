@@ -59,6 +59,10 @@ Markdown body goes here.
 
 The homepage shows the lowest-`order` project as a large lead card and the rest as a list.
 
+After adding or editing a project's title, summary or status, regenerate its social card with
+`npm run og` (requires `rsvg-convert` on `PATH`). It writes `public/og/<slug>.png`, which the
+project's page links to for its OG/Twitter image; everything else falls back to `public/og.png`.
+
 ## Structure
 
 ```

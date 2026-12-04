@@ -23,7 +23,7 @@ const position = ordered.findIndex((entry) => entry.id === project.id);
 const next = ordered[(position + 1) % ordered.length];
 ---
 
-<Layout title={title} description={summary}>
+<Layout title={title} description={summary} ogImage={`/og/${project.id}.png`}>
   <article>
     <header class="border-b border-rule pt-16 pb-10 sm:pt-20">
       <div class="flex items-baseline gap-3 text-[0.9rem]">

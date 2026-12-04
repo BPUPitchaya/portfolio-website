@@ -11,6 +11,8 @@ interface Props {
   heading?: string;
   /** Small monospaced label above the heading. */
   eyebrow?: string;
+  /** Path to the OG/Twitter card image. Defaults to the site-wide card. */
+  ogImage?: string;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
   description = `${SITE.name} — ${SITE.title}. Selected projects, background and contact details.`,
   heading,
   eyebrow,
+  ogImage = '/og.png',
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.title}`;
@@ -43,11 +46,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site ?? Astro.url.origin).href} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site ?? Astro.url.origin).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={new URL('/og.png', Astro.site ?? Astro.url.origin).href} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site ?? Astro.url.origin).href} />
 
     <Font cssVariable="--font-jetbrains-mono" preload />
     <Font cssVariable="--font-source-serif" preload />

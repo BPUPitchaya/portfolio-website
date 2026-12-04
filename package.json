@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "og": "node scripts/generate-project-og-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
