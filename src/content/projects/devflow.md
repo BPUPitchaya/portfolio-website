@@ -1,6 +1,6 @@
 ---
 title: DevFlow
-summary: An async standup and team-health platform built as a Turborepo monorepo — one repo holding a Next.js API, a web dashboard and an Expo mobile app.
+summary: An async standup and team-health platform built as a Turborepo monorepo, one repo holding a Next.js API, a web dashboard and an Expo mobile app.
 tags:
   - Next.js
   - TypeScript
