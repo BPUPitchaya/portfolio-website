@@ -21,7 +21,7 @@
   --color-paper-raised: #efefea;
   --color-ink: #121214;
   --color-ink-muted: #53555b;
-  --color-ink-faint: #8b8d93;
+  --color-ink-faint: #717277;
   --color-rule: #d9d9d3;
 
   /* Single signal color: what's live, actionable, or being measured */
@@ -39,7 +39,7 @@
     --color-paper-raised: #18191c;
     --color-ink: #f2f2ef;
     --color-ink-muted: #afb2b8;
-    --color-ink-faint: #6a6d73;
+    --color-ink-faint: #797c83;
     --color-rule: #2a2c30;
     --color-accent: #7b9cf0;
     --color-accent-soft: #1c2440;

@@ -52,7 +52,10 @@ const isLead = variant === 'lead';
   <TagList tags={isLead ? tags : tags.slice(0, 5)} class="mt-5" />
 
   <div class="relative z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-    <ArrowLink href={href}>Read more</ArrowLink>
+    <ArrowLink href={href}>
+      Read more
+      <span class="sr-only"> about {title}</span>
+    </ArrowLink>
     <ArrowLink href={github} external>
       GitHub
     </ArrowLink>
