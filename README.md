@@ -18,7 +18,7 @@ Two more places worth a read before editing:
 
 ## Commands
 
-All commands run from the project root. Requires Node `>=22.23.4`.
+All commands run from the project root. Requires Node `>=22`.
 
 | Command                | Action                                     |
 | ---------------------- | ------------------------------------------ |
